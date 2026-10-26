@@ -47,7 +47,7 @@ RUN cat /hello
 
 Se construyó con `docker build --progress=plain -t helloapp:v1 .`. En la salida se ve el `hello` impreso por el `RUN cat /hello`:
 
-![Salida del build de hello-world](images/01-hello-world-build.png)
+![Salida del build de hello-world](https://raw.githubusercontent.com/vykymoon/DYAS-Docker/main/images/01-hello-world-build.png)
 
 ```
 IMAGE         ID             DISK USAGE   CONTENT SIZE
@@ -101,7 +101,7 @@ CMD ["gunicorn", "--bind", "0.0.0.0:8000", "--workers", "2", "app:app"]
 
 `docker build --check .` terminó sin advertencias:
 
-![docker build --check sin advertencias](images/02-build-check.png)
+![docker build --check sin advertencias](https://raw.githubusercontent.com/vykymoon/DYAS-Docker/main/images/02-build-check.png)
 
 #### Ejecución
 
@@ -112,7 +112,7 @@ docker run --rm -p 4000:8000 friendlyhello
 
 Sin Redis, la página responde pero el contador queda deshabilitado, como se espera en este paso:
 
-![Página sin Redis](images/03-pagina-sin-redis.png)
+![Página sin Redis](https://raw.githubusercontent.com/vykymoon/DYAS-Docker/main/images/03-pagina-sin-redis.png)
 
 Estado del contenedor y usuario con el que corre la aplicación:
 
@@ -164,15 +164,15 @@ El orden correcto fue unas 5 veces más rápido. En la primera medición del ord
 
 #### Orden correcto: la capa de dependencias queda en caché
 
-![RUN pip install aparece como CACHED](images/06-cache-bueno-cached.png)
+![RUN pip install aparece como CACHED](https://raw.githubusercontent.com/vykymoon/DYAS-Docker/main/images/06-cache-bueno-cached.png)
 
-![Tiempo del build con el orden correcto: 2.49 s](images/07-cache-bueno-tiempo.png)
+![Tiempo del build con el orden correcto: 2.49 s](https://raw.githubusercontent.com/vykymoon/DYAS-Docker/main/images/07-cache-bueno-tiempo.png)
 
 #### Orden incorrecto: las dependencias se reinstalan
 
-![RUN pip install se ejecuta de nuevo, 7.6 s](images/04-cache-malo-pip-reinstala.png)
+![RUN pip install se ejecuta de nuevo, 7.6 s](https://raw.githubusercontent.com/vykymoon/DYAS-Docker/main/images/04-cache-malo-pip-reinstala.png)
 
-![Tiempo del build con el orden incorrecto: 12.08 s](images/05-cache-malo-tiempo.png)
+![Tiempo del build con el orden incorrecto: 12.08 s](https://raw.githubusercontent.com/vykymoon/DYAS-Docker/main/images/05-cache-malo-tiempo.png)
 
 ### Respuesta a la pregunta de discusión
 
@@ -223,17 +223,17 @@ La carpeta `data/` está excluida del repositorio con `.gitignore`.
 
 Con `docker compose up -d --build`, ambos servicios quedan en estado `healthy`:
 
-![docker compose ps con redis y web healthy](images/08-compose-ps-healthy.png)
+![docker compose ps con redis y web healthy](https://raw.githubusercontent.com/vykymoon/DYAS-Docker/main/images/08-compose-ps-healthy.png)
 
 El contador de visitas ya funciona y aumenta al recargar:
 
-![Contador de visitas en 2](images/09-compose-contador-visits-2.png)
+![Contador de visitas en 2](https://raw.githubusercontent.com/vykymoon/DYAS-Docker/main/images/09-compose-contador-visits-2.png)
 
 ### Persistencia de los datos
 
 Se ejecutó `docker compose down` y luego `docker compose up -d`. El contenedor `web` es **nuevo** (cambió el *hostname*, de `6b93e95fb771` a `5669a0743ad9`) pero el contador **continuó** (de 2 a 3) en lugar de volver a 1, porque Redis guardó su información en la carpeta `data/`:
 
-![Tras reiniciar, el contador continúa en 3 con otro hostname](images/10-compose-persistencia-visits-3.png)
+![Tras reiniciar, el contador continúa en 3 con otro hostname](https://raw.githubusercontent.com/vykymoon/DYAS-Docker/main/images/10-compose-persistencia-visits-3.png)
 
 Esto muestra la diferencia entre la capa de escritura de un contenedor, que se pierde al eliminarlo, y un volumen, que conserva los datos.
 
@@ -298,11 +298,11 @@ docker compose -f docker-compose.traefik.yaml ps
 
 Justo después del `up`, las réplicas aparecen con `health: starting`:
 
-![Las 5 réplicas iniciando](images/11-traefik-ps-5-replicas-iniciando.png)
+![Las 5 réplicas iniciando](https://raw.githubusercontent.com/vykymoon/DYAS-Docker/main/images/11-traefik-ps-5-replicas-iniciando.png)
 
 Pasados unos segundos, las 5 réplicas de `web`, `redis` y `traefik` están en marcha y `healthy`:
 
-![docker ps con las 5 réplicas healthy](images/13-traefik-docker-ps-5-replicas.png)
+![docker ps con las 5 réplicas healthy](https://raw.githubusercontent.com/vykymoon/DYAS-Docker/main/images/13-traefik-docker-ps-5-replicas.png)
 
 ### Cada petición la atiende una réplica distinta
 
@@ -318,21 +318,21 @@ Al recargar `http://localhost:4000`, el *hostname* cambia entre las 5 réplicas,
 
 Los hostnames coinciden con la columna `CONTAINER ID` del `docker ps` anterior.
 
-![Visita 51, hostname 74c25b87e6ad](images/15-host-74c25b87e6ad.png)
-![Visita 52, hostname dab0c99cab58](images/16-host-dab0c99cab58.png)
-![Visita 53, hostname ef2cb973494b](images/17-host-ef2cb973494b.png)
-![Visita 54, hostname 169c264667db](images/18-host-169c264667db.png)
-![Visita 55, hostname e03deb0d9ea9](images/19-host-e03deb0d9ea9.png)
+![Visita 51, hostname 74c25b87e6ad](https://raw.githubusercontent.com/vykymoon/DYAS-Docker/main/images/15-host-74c25b87e6ad.png)
+![Visita 52, hostname dab0c99cab58](https://raw.githubusercontent.com/vykymoon/DYAS-Docker/main/images/16-host-dab0c99cab58.png)
+![Visita 53, hostname ef2cb973494b](https://raw.githubusercontent.com/vykymoon/DYAS-Docker/main/images/17-host-ef2cb973494b.png)
+![Visita 54, hostname 169c264667db](https://raw.githubusercontent.com/vykymoon/DYAS-Docker/main/images/18-host-169c264667db.png)
+![Visita 55, hostname e03deb0d9ea9](https://raw.githubusercontent.com/vykymoon/DYAS-Docker/main/images/19-host-e03deb0d9ea9.png)
 
 ### Dashboard de Traefik
 
 Vista general en `http://localhost:8080`:
 
-![Dashboard de Traefik](images/12-traefik-dashboard.png)
+![Dashboard de Traefik](https://raw.githubusercontent.com/vykymoon/DYAS-Docker/main/images/12-traefik-dashboard.png)
 
 Detalle del servicio `web@docker`: el balanceador tiene las **5 réplicas** (`172.18.0.4` a `172.18.0.8`, puerto 8000) en estado `UP`, con la regla ``Host(`localhost`)``:
 
-![Servidores del servicio web@docker](images/14-traefik-servers-web.png)
+![Servidores del servicio web@docker](https://raw.githubusercontent.com/vykymoon/DYAS-Docker/main/images/14-traefik-servers-web.png)
 
 ### Alcance de la demostración
 
@@ -363,27 +363,27 @@ El primer `docker push` falló con:
 authentication required - access token has insufficient scopes
 ```
 
-![Error de permisos del token](images/20-push-error-token.png)
+![Error de permisos del token](https://raw.githubusercontent.com/vykymoon/DYAS-Docker/main/images/20-push-error-token.png)
 
 El *Personal Access Token* se había creado con permisos de solo lectura. Se creó otro con permisos **Read & Write**, se hizo `docker logout` y `docker login` de nuevo, y se repitió el push.
 
 ### Publicación correcta
 
-![Los dos push exitosos](images/21-push-correcto.png)
+![Los dos push exitosos](https://raw.githubusercontent.com/vykymoon/DYAS-Docker/main/images/21-push-correcto.png)
 
 Las dos etiquetas apuntan a la misma imagen: en el segundo push todas las capas dicen `Layer already exists` y ambas muestran el mismo *digest*.
 
-![Etiquetas 0.1.0 y latest en Docker Hub](images/22-dockerhub-tags.png)
+![Etiquetas 0.1.0 y latest en Docker Hub](https://raw.githubusercontent.com/vykymoon/DYAS-Docker/main/images/22-dockerhub-tags.png)
 
 ### Ejercicio 1: usar la imagen publicada propia
 
 Se cambió `build: .` por `image: victorlume/friendlyhello:0.1.0` en `docker-compose.yaml`, después de borrar la imagen local (`docker rmi`) para forzar la descarga desde el registro. En la columna `IMAGE` se ve que `web` usa la imagen de Docker Hub y ambos servicios quedan `healthy`:
 
-![docker compose ps con la imagen publicada](images/23-ejercicio1-compose-ps.png)
+![docker compose ps con la imagen publicada](https://raw.githubusercontent.com/vykymoon/DYAS-Docker/main/images/23-ejercicio1-compose-ps.png)
 
 La aplicación funciona y el contador continúa gracias a los datos de Redis (`Visits: 57`):
 
-![Aplicación funcionando con la imagen del registro](images/24-ejercicio1-pagina.png)
+![Aplicación funcionando con la imagen del registro](https://raw.githubusercontent.com/vykymoon/DYAS-Docker/main/images/24-ejercicio1-pagina.png)
 
 > Un error durante este ejercicio: se pegó por accidente el texto `docker rmi ...` al final de la línea `image:`, y Compose respondió `invalid reference format`. La línea `image:` debe contener solo el nombre de la imagen.
 
@@ -391,7 +391,7 @@ La aplicación funciona y el contador continúa gracias a los datos de Redis (`V
 
 Se cambió la imagen por la de un compañero: `danielsan09/friendlyhello:0.1.0`. En `docker compose ps` se ve su imagen en el servicio `web`, con ambos servicios `healthy`:
 
-![docker compose ps con la imagen de un compañero](images/25-ejercicio2-compose-ps.png)
+![docker compose ps con la imagen de un compañero](https://raw.githubusercontent.com/vykymoon/DYAS-Docker/main/images/25-ejercicio2-compose-ps.png)
 
 Después se restauró la imagen propia en el archivo.
 
@@ -408,7 +408,7 @@ El proyecto es un creador de personajes RPG: una aplicación de escritorio **Jav
 
 Se revisó el código y ese servidor solo usa las capas `domain` y `application`, sin JavaFX ni archivos del disco. Por eso JavaFX se excluye de la imagen final.
 
-![Archivos de Docker en la raíz del proyecto](images/26-proyecto-archivos.png)
+![Archivos de Docker en la raíz del proyecto](https://raw.githubusercontent.com/vykymoon/DYAS-Docker/main/images/26-proyecto-archivos.png)
 
 ### Dockerfile multi-stage
 
@@ -463,13 +463,13 @@ CMD ["8887"]
 
 Con `docker compose up -d --build`, el contenedor `rpg-servidor-1` queda `healthy`, el log muestra que el servidor escucha en el puerto 8887 y el proceso corre como `uid=999(app)`, es decir, sin privilegios:
 
-![Contenedor healthy, log del servidor y usuario sin privilegios](images/27-proyecto-healthy-log-id.png)
+![Contenedor healthy, log del servidor y usuario sin privilegios](https://raw.githubusercontent.com/vykymoon/DYAS-Docker/main/images/27-proyecto-healthy-log-id.png)
 
 > Los tres avisos `SLF4J: No SLF4J providers were found` del log no son un error: la librería Java-WebSocket no encontró una herramienta de logs y usa una vacía.
 
 Los archivos se subieron al repositorio del proyecto en el commit `e31d8c2`:
 
-![Commit con el Dockerfile multi-stage y el compose](images/28-proyecto-commit-github.png)
+![Commit con el Dockerfile multi-stage y el compose](https://raw.githubusercontent.com/vykymoon/DYAS-Docker/main/images/28-proyecto-commit-github.png)
 
 ### Decisiones
 
