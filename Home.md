@@ -5,7 +5,9 @@
 
 ## Integrantes
 
-**[REEMPLAZA ESTA LÍNEA: nombres y correos institucionales, igual que en `integrantes.txt`]**
+Victor Luna Mejia
+Tiffany Cardona
+Nicolas Salazar
 
 ## Propósito
 
