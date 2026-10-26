@@ -6,8 +6,8 @@
 ## Integrantes
 
 Victor Luna Mejia
-,Tiffany Cardona
-,Nicolas Salazar
+ ,Tiffany Cardona
+ ,Nicolas Salazar
 
 ## Propósito
 
